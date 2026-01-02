@@ -61,18 +61,18 @@ public class BST { // RED-BLACK TREE
             }
         }
 
-        // ===== FIX RED-BLACK PROPERTIES =====
+
         CheckTree(newNode);
 
-        // ===== ROTATIONS FOR LINE/TRIANGLE CASES =====
+
         Node g = grandParent(newNode);
         if (g != null) {
-            // left-left or right-right line
+
             if ((newNode.parent.left == newNode && g.left == newNode.parent) ||
                     (newNode.parent.right == newNode && g.right == newNode.parent)) {
                 Rotate(g);
             }
-            // left-right or right-left triangle
+
             else if ((newNode.parent.right == newNode && g.left == newNode.parent) ||
                     (newNode.parent.left == newNode && g.right == newNode.parent)) {
                 Rotate(newNode.parent);
@@ -80,7 +80,7 @@ public class BST { // RED-BLACK TREE
             }
         }
 
-        root.color = false; // root must always be black
+        root.color = false; 
     }
 
     private void CheckTree(Node node) {
@@ -153,7 +153,7 @@ public class BST { // RED-BLACK TREE
         inorderRec(node.right);
     }
 
-    // ===== DELETION =====
+
     public void delete(int data) {
         Node node = search(root, data);
         if (node != null) {
@@ -176,7 +176,7 @@ public class BST { // RED-BLACK TREE
         Node x;
         boolean yOriginalColor = y.color;
 
-        // Node with two children
+
         if (node.left != null && node.right != null) {
             y = minimum(node.right);
             yOriginalColor = y.color;
@@ -215,7 +215,7 @@ public class BST { // RED-BLACK TREE
                     continue;
                 }
 
-                // Case 2: sibling black, both children black
+
                 if( (w.left == null || !w.left.color) && (w.right == null || !w.right.color) ){
                     w.color = true;
                     x = parent;
@@ -229,7 +229,7 @@ public class BST { // RED-BLACK TREE
                         w = parent.right;
                     }
 
-                    // Case 4: sibling black, far child red
+
                     w.color = parent.color;
                     parent.color = false;
                     if(w.right != null) w.right.color = false;
@@ -259,14 +259,14 @@ public class BST { // RED-BLACK TREE
                     parent = x != null ? x.parent : null;
                 }
                 else {
-                    if(w.left == null || !w.left.color){ // Case 3 mirror
+                    if(w.left == null || !w.left.color){ 
                         if(w.right != null) w.right.color = false;
                         w.color = true;
                         Rotate(w);
                         w = parent.left;
                     }
 
-                    // Case 4 mirror
+
                     w.color = parent.color;
                     parent.color = false;
                     if(w.left != null) w.left.color = false;
